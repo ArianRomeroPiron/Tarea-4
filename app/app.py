@@ -14,17 +14,71 @@ STOCK_MAX = 10_000
 BASE = """
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><title>Inventario - {{ titulo }}</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario - {{ titulo }}</title>
 <style>
- body{font-family:Arial,sans-serif;margin:2rem;color:#222}
- nav a{margin-right:1rem}
- table{border-collapse:collapse;margin-top:1rem}
- td,th{border:1px solid #999;padding:.4rem .8rem}
- .error{color:#b00020;font-weight:bold}
- .ok{color:#1b5e20;font-weight:bold}
- label{display:block;margin-top:.6rem}
- input{padding:.3rem;width:260px}
- button,.btn{padding:.4rem .9rem;margin-top:.8rem;cursor:pointer}
+ :root{
+   --azul:#2f6fed; --azul-osc:#1f4fb8; --gris-fondo:#f4f6fb;
+   --gris-borde:#e1e5ee; --texto:#1f2430; --texto-suave:#6b7280;
+   --verde:#1b7a3d; --rojo:#c0263f;
+ }
+ *{box-sizing:border-box}
+ body{
+   font-family:"Segoe UI",system-ui,Arial,sans-serif;
+   margin:0; background:var(--gris-fondo); color:var(--texto);
+ }
+ nav{
+   background:#fff; border-bottom:1px solid var(--gris-borde);
+   padding:.9rem 2rem; display:flex; gap:1.6rem; align-items:center;
+ }
+ nav a{
+   color:var(--texto-suave); text-decoration:none; font-weight:600;
+   font-size:.92rem; padding:.3rem .2rem;
+ }
+ nav a:hover{color:var(--azul)}
+ main{max-width:860px; margin:2rem auto; padding:0 1.5rem}
+ h1{font-size:1.5rem; margin:0 0 1.1rem}
+ table{
+   border-collapse:collapse; width:100%; margin-top:1rem;
+   background:#fff; border-radius:10px; overflow:hidden;
+   box-shadow:0 1px 3px rgba(20,25,40,.08);
+ }
+ th,td{padding:.65rem 1rem; text-align:left; font-size:.93rem}
+ th{
+   background:var(--gris-fondo); color:var(--texto-suave);
+   font-weight:600; text-transform:uppercase; font-size:.75rem;
+   letter-spacing:.04em;
+ }
+ tr+tr td{border-top:1px solid var(--gris-borde)}
+ .error{color:var(--rojo); font-weight:600; background:#fdecee;
+   border:1px solid #f5c2cb; padding:.6rem .9rem; border-radius:8px;
+   display:inline-block}
+ .ok{color:var(--verde); font-weight:600; background:#e9f7ee;
+   border:1px solid #bfe6cd; padding:.6rem .9rem; border-radius:8px;
+   display:inline-block}
+ form{background:#fff; padding:1.4rem; border-radius:10px; max-width:360px;
+   box-shadow:0 1px 3px rgba(20,25,40,.08)}
+ label{display:block; margin-top:1rem; font-size:.85rem; font-weight:600;
+   color:var(--texto-suave)}
+ input{
+   padding:.5rem .6rem; width:100%; margin-top:.3rem;
+   border:1px solid var(--gris-borde); border-radius:6px; font-size:.95rem;
+ }
+ input:focus{outline:none; border-color:var(--azul)}
+ button,.btn{
+   appearance:none; -webkit-appearance:none; box-shadow:none;
+   padding:.5rem 1.1rem; margin-top:1.1rem; cursor:pointer;
+   background:var(--azul); color:#fff; border:none; border-radius:6px;
+   font-weight:600; font-size:.9rem; font-family:inherit;
+ }
+ button:hover,.btn:hover{background:var(--azul-osc)}
+ .eliminar{background:#fff; color:var(--rojo); border:1px solid #f0b4bd;
+   margin-top:0; padding:.35rem .7rem; font-size:.82rem; box-shadow:none}
+ .eliminar:hover{background:#fdecee}
+ .editar{color:var(--azul); font-weight:600; font-size:.88rem; margin-right:.3rem}
+ #vacio{color:var(--texto-suave); font-style:italic}
 </style></head>
 <body>
 {% if session.get('usuario') %}
@@ -34,9 +88,11 @@ BASE = """
  <a id="lnk-logout" href="{{ url_for('logout') }}">Salir</a>
 </nav>
 {% endif %}
+<main>
 <h1>{{ titulo }}</h1>
 {% if mensaje %}<p class="{{ clase }}" id="mensaje">{{ mensaje }}</p>{% endif %}
 {{ contenido|safe }}
+</main>
 </body></html>
 """
 

@@ -38,7 +38,8 @@ def base_url():
     app = crear_app(db_path=DB_PATH)
 
     hilo = threading.Thread(
-        target=lambda: app.run(port=puerto, use_reloader=False), daemon=True)
+        target=lambda: app.run(port=puerto, use_reloader=False, threaded=True),
+        daemon=True)
     hilo.start()
     time.sleep(1.2)
     yield f"http://127.0.0.1:{puerto}"
